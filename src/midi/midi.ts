@@ -21,6 +21,24 @@ const flashes = new Map<ButtonControlId, ReturnType<typeof setTimeout>>();
 const learners = new Set<(m: Learned) => void>();
 let unknown: { note: number; at: number }[] = [];
 let lastShiftHint = -Infinity;
+/** For the debug screen. */
+const probes = new Set<(data: number[], port: MIDIInput) => void>();
+const probed = new Map<MIDIInput, () => void>();
+const openErrors = new Map<string, string>();
+let accessError: string | null = null;
+const describe = (e: unknown) => (e instanceof Error ? e.name + ' ' + e.message : String(e)).trim();
+/** While someone is debugging, hear every port, including ones StarJam does not play from. */
+function probePorts() {
+  if (!access || !probes.size) return;
+  for (const port of access.inputs.values()) {
+    if (probed.has(port)) continue;
+    const fn = (e: Event) => { const data = Array.from((e as MIDIMessageEvent).data ?? []); if (data.length) probes.forEach((p) => p(data, port)); };
+    port.addEventListener('midimessage', fn);
+    probed.set(port, () => port.removeEventListener('midimessage', fn));
+    port.open().then(() => openErrors.delete(port.id), (e: unknown) => { openErrors.set(port.id, describe(e)); });
+  }
+}
+function unprobe() { probed.forEach((off) => off()); probed.clear(); }
 
 /* ---------- profiles ---------- */
 const allProfiles = () => [...getState().settings.customProfiles, STARRYPAD_PROFILE];
@@ -153,8 +171,9 @@ function refresh() {
     port.addEventListener('midimessage', fn);
     attached.set(port.id, { port, off: () => port.removeEventListener('midimessage', fn) });
     // addEventListener alone does not open the port.
-    port.open().catch(() => toast('"' + (port.name ?? 'MIDI device') + '" is busy. Close other music apps that use it, then plug it in again.', 'error'));
+    port.open().then(() => openErrors.delete(port.id), (e: unknown) => { openErrors.set(port.id, describe(e)); toast('"' + (port.name ?? 'MIDI device') + '" is busy. Close other music apps that use it, then plug it in again.', 'error'); });
   }
+  probePorts();
 
   const midi: MidiStatus = { state: 'ready', deviceName: name, inputs: real.map((i) => ({ id: i.id, name: i.name ?? 'MIDI device' })) };
   const old = getState().midi;
@@ -170,9 +189,10 @@ async function open(): Promise<void> {
   setState('pending');
   try {
     access = await navigator.requestMIDIAccess({ sysex: false });
+    accessError = null;
     access.addEventListener('statechange', refresh);
     refresh();
-  } catch { access = null; setState('denied'); }
+  } catch (e) { access = null; accessError = describe(e); setState('denied'); }
 }
 
 export const midi = {
@@ -181,6 +201,27 @@ export const midi = {
     if (access) { refresh(); return; }
     connecting ??= open().finally(() => { connecting = null; });
     return connecting;
+  },
+  /** Let go of every port and ask the browser again from scratch. */
+  async restart(): Promise<void> {
+    const old = access;
+    old?.removeEventListener('statechange', refresh);
+    attached.forEach((a) => a.off()); attached.clear();
+    unprobe(); openErrors.clear(); letGo(); learners.clear();
+    access = null;
+    if (old) await Promise.all([...old.inputs.values()].map((p) => p.close().catch(() => undefined)));
+    return midi.connect();
+  },
+  /** Hear every message on every port until the returned function is called. */
+  probe(fn: (data: number[], port: MIDIInput) => void): () => void {
+    probes.add(fn); probePorts();
+    return () => { probes.delete(fn); if (!probes.size) unprobe(); };
+  },
+  inspect() {
+    return {
+      error: accessError,
+      ports: [...(access?.inputs.values() ?? [])].map((p) => ({ id: p.id, name: p.name ?? 'MIDI device', maker: p.manufacturer ?? '', state: p.state as string, connection: p.connection as string, used: attached.has(p.id), virtual: isVirtual(p.name ?? ''), error: openErrors.get(p.id) ?? null })),
+    };
   },
   activeProfile(): DeviceProfile | null { return profile; },
   /** Resolve with the next note-on or CC received; null on timeout or abort. */

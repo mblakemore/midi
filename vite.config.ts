@@ -4,9 +4,12 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 
+const build = (process.env.GITHUB_SHA ?? 'local').slice(0, 7) + ' ' + new Date().toISOString().slice(0, 16).replace('T', ' ');
+
 // Relative base: works at mblakemore.github.io/midi/ and from any other subpath.
 export default defineConfig({
   base: './',
+  define: { __BUILD__: JSON.stringify(build) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
     react(),

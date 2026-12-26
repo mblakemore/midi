@@ -10,6 +10,7 @@ import { Dialog, Icon, type IconName } from '../common';
 import PerformView from '../perform/PerformView';
 import ControllerView from '../controller/ControllerView';
 import LibraryPanel from '../library/LibraryPanel';
+import { openSetup } from '../controller/setupTab';
 import CheatSheet from '../controller/CheatSheet';
 import Visualizer from '../viz/Visualizer';
 import { FileDrop, ShareLink } from './Arrivals';
@@ -43,6 +44,13 @@ const TOOLS: { id: Exclude<DialogId, null>; label: string; icon: IconName }[] = 
 function useBoot() {
   const themeId = useStore((s) => s.settings.themeId), custom = useStore((s) => s.settings.customThemes), motion = useStore((s) => s.settings.reducedMotion);
   useEffect(() => { void initPersistence(); return installKeyboard(); }, []);
+  useEffect(() => {
+    // A short address to type on another machine: …/midi/#debug
+    const read = () => { if (location.hash === '#debug') openSetup('debug'); };
+    read();
+    addEventListener('hashchange', read);
+    return () => removeEventListener('hashchange', read);
+  }, []);
   useEffect(() => applyTheme(themeId), [themeId, custom]);
   useEffect(() => {
     if (motion === 'auto') delete document.documentElement.dataset.motion;

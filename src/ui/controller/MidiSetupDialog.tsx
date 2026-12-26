@@ -11,10 +11,10 @@ import type { BankIndex, ControlId, DeviceProfile, Settings } from '../../types'
 import { Button, Dialog, Segmented } from '../common';
 import { BANK_LETTERS } from './assign';
 import { controlName } from './Inspector';
+import MidiDebug from './MidiDebug';
+import { setupTab, type SetupTab as Tab } from './setupTab';
 import Starrypad from './Starrypad';
 import './setup.css';
-
-type Tab = 'connect' | 'test' | 'teach' | 'monitor' | 'tune';
 
 /* ---------- connect ---------- */
 function Connect({ go }: { go: (t: Tab) => void }) {
@@ -47,7 +47,7 @@ function Connect({ go }: { go: (t: Tab) => void }) {
       <p>{known ? 'Port "' + deviceName + '", using the ' + (profile?.builtin ? 'factory' : '"' + profile?.name + '"') + ' layout.'
         : profile?.builtin ? 'It is not a Starrypad, so StarJam is guessing with the common pad layout. If pads do not match, teach it.' : 'Using your layout "' + profile?.name + '".'}</p>
       {inputs.length > 1 && <p className="sj-dim">Also plugged in: {inputs.filter((i) => i.name !== deviceName).map((i) => i.name).join(', ')}</p>}
-      <div className="sj-row"><Button variant="primary" onClick={() => go('test')}>Check that it works</Button><Button onClick={() => go('teach')}>Teach a different layout</Button></div></div>
+      <div className="sj-row"><Button variant="primary" onClick={() => go('test')}>Check that it works</Button><Button onClick={() => go('teach')}>Teach a different layout</Button><Button onClick={() => go('debug')}>Nothing happens? Debug</Button></div></div>
   );
 }
 
@@ -259,12 +259,13 @@ function Tune() {
 }
 
 export default function MidiSetupDialog() {
-  const [tab, setTab] = useState<Tab>('connect');
+  const [tab, setTab] = useState<Tab>(setupTab.current);
+  useEffect(() => { setupTab.current = 'connect'; }, []);
   return (
     <Dialog title="Controller setup" width={1000} onClose={() => getState().set({ dialog: null })}>
       <div className="ms">
-        <div className="ms-tabs"><Segmented label="Setup section" value={tab} onChange={setTab} options={[{ value: 'connect', label: 'Connect' }, { value: 'test', label: 'Check' }, { value: 'teach', label: 'Teach' }, { value: 'tune', label: 'Tune' }, { value: 'monitor', label: 'Monitor' }]} /></div>
-        {tab === 'connect' ? <Connect go={setTab} /> : tab === 'tune' ? <Tune /> : <NeedsDevice>{tab === 'test' ? <Test go={setTab} /> : tab === 'teach' ? <Teach /> : <Monitor />}</NeedsDevice>}
+        <div className="ms-tabs"><Segmented label="Setup section" value={tab} onChange={setTab} options={[{ value: 'connect', label: 'Connect' }, { value: 'test', label: 'Check' }, { value: 'teach', label: 'Teach' }, { value: 'tune', label: 'Tune' }, { value: 'monitor', label: 'Monitor' }, { value: 'debug', label: 'Debug' }]} /></div>
+        {tab === 'connect' ? <Connect go={setTab} /> : tab === 'tune' ? <Tune /> : tab === 'debug' ? <MidiDebug /> : <NeedsDevice>{tab === 'test' ? <Test go={setTab} /> : tab === 'teach' ? <Teach /> : <Monitor />}</NeedsDevice>}
       </div>
     </Dialog>
   );
