@@ -81,6 +81,7 @@ function Colours() {
         <Button onClick={() => useLive.setState({ multi: new Set([...chosen, ...inBank]) })}>Choose all</Button>
         <Button disabled={!chosen.length} onClick={() => useLive.setState({ multi: new Set() })}>Choose none</Button>
       </div>
+      <Button onClick={() => getState().set({ dialog: 'lights' })}>Colour the real Starrypad too</Button>
       <h3 className="sc-h3">Paint</h3>
       <Swatches colors={currentTheme().padPalette} onPick={paint} />
       <h3 className="sc-h3">Fill</h3>
@@ -152,6 +153,7 @@ export default function ControllerView() {
           <Button className="sc-wide" on={follow} title="Hit a pad or move a knob on the hardware to select it here" onClick={() => getState().setSettings({ followController: !follow })}>Follow hardware</Button>
           <span className="sc-gap" />
           <Button aria-label={device ? 'Controller setup, ' + device + ' connected' : 'Connect a controller'} onClick={() => getState().set({ dialog: 'midi' })}><Icon name="midi" size={18} /><span className="sc-wide">{device ? 'Setup' : 'Connect'}</span></Button>
+          <Button aria-label="Starrypad lights" title="Colour the real pads" onClick={() => getState().set({ dialog: 'lights' })}><Icon name="themes" size={18} /><span className="sc-wide">Lights</span></Button>
           <Button className="sc-wide" icon aria-label="Print a pad card" title="Print a pad card" onClick={() => window.print()}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17H4.5a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4.5 8h15A1.5 1.5 0 0 1 21 9.5v6a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v6.5H7z" /></svg></Button>
           <Button icon aria-label="Cheat sheet" title="Cheat sheet (?)" onClick={() => runCommand('cheatSheet')}><Icon name="help" size={19} /></Button>
         </div>

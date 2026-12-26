@@ -17,7 +17,7 @@ Static site, GitHub Pages, no server, no accounts, no downloads. Every sound is 
 | Rec | CC 62 **toggle** (127, then 0 on the *next* press) | all three |
 | Knob/Fader/Pad Bank, Note Repeat, Full Level, Shift, up/down | Internal to the device; not editable in Donner's editor and absent from every known map | Editor, Cubase thread |
 | Port name | STARRYPAD, or STARRYPAD (MIDI IN) | Cubase driver |
-| LED control | No documented protocol | Cubase and QLC+ threads |
+| Pad colours | Stored in the unit: 8 fixed colours, one at rest and one when hit, per pad and bank. Set by SysEx, about 0.65 s per full write. Not suited to live feedback | [starrypad-interface](https://github.com/ingo-eichhorst/starrypad-interface) (MIT), checked there on firmware V20210207 |
 
 None of this has been checked against a physical unit yet. That is why setup includes a live test and MIDI learn.
 
@@ -40,7 +40,7 @@ None of this has been checked against a physical unit yet. That is why setup inc
 |---|---|
 | Rec is a toggle: treating CC value 0 as "release" would ignore every second press | Device profile stores a mode per button; toggle buttons fire on **both** edges |
 | Hardware octave/transpose moves pad notes silently | Notes outside the profile raise a one-tap "your Starrypad looks shifted" hint with correction |
-| "Set hardware LED colours from the app" is not known to be possible | On-screen colours are ours. "Match hardware" palette mirrors the bank colours. Optional *experimental* LED echo (note-out), off by default and labelled as unverified |
+| Set hardware pad colours from the app | Starrypad lights window: read, back up, change colour bytes only, write, read back. Refuses units whose setup has an unknown shape, and the Mini. Optional *experimental* LED echo (note-out), off by default and labelled as unverified |
 | Shift, banks, Note Repeat and Full Level are not known to send MIDI | Overlay shows them as device-only with an explanation. Bank is inferred from the incoming note. App has its own note repeat and full level |
 | Units re-programmed in Donner's editor would not match | Profiles match any channel, plus MIDI learn, custom profiles and generic controller support |
 | Safari has no Web MIDI; permission can be refused | Feature detection, clear message, full use through keyboard and touch |

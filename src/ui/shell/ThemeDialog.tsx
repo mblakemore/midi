@@ -34,6 +34,7 @@ export default function ThemeDialog() {
       <div className="shell-theme-bar">
         <p>Your pads keep their own colours until you ask for new ones.</p>
         <Button onClick={() => { recolorPads(currentTheme()); toast('Pads repainted to match', 'success', { label: 'Undo', run: () => getState().undo() }); }}><Icon name="pads" />Match my pads</Button>
+        <Button onClick={() => getState().set({ dialog: 'lights' })}><Icon name="midi" />Starrypad lights</Button>
         {mine && <><Button onClick={() => setDraft(mine)}><Icon name="edit" />Edit</Button><Button variant="danger" onClick={remove}><Icon name="trash" />Delete</Button></>}
         <Button variant="primary" onClick={() => setDraft({ ...currentTheme(), id: '', name: 'My theme' })}><Icon name="plus" />Make my own</Button>
       </div>

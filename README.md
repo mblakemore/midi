@@ -4,6 +4,7 @@ A beat machine, sound toy and learning studio for the Donner Starrypad, running 
 
 - **Play:** on-screen Starrypad, live effects, six audio-reactive visuals
 - **Controller:** assign sounds, notes, chords, patterns, effects and commands to every pad, knob, fader and button
+- **Lights:** paint the real pads, or match them to a theme, and store it in the Starrypad
 - **Studio:** step sequencer, piano roll, song arranger, mixer and beat generators
 - **Learn:** 35 play-along lessons with scoring
 - **Sounds:** 10 drum kits, 38 instruments, 106 one-shots, plus your own recordings
@@ -26,5 +27,7 @@ Keyboard: `ZXCV` `ASDF` `QWER` `1234` are the pads, Space plays, `?` shows the c
 ## Publish
 
 Push to `main`. In the repository settings, set Pages > Source to "GitHub Actions" once; `.github/workflows/deploy.yml` does the rest.
+
+The pad colour feature relies on the protocol documented by [starrypad-interface](https://github.com/ingo-eichhorst/starrypad-interface).
 
 Design notes: [plan](docs/PLAN.md), [architecture](docs/ARCHITECTURE.md). Not affiliated with Donner.

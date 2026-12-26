@@ -33,7 +33,7 @@ const VIEWS: Record<ViewId, { label: string; short?: string; icon: IconName; Vie
 const LOADERS = {
   projects: () => import('../projects/ProjectsDialog'), export: () => import('../projects/ExportDialog'), settings: () => import('./SettingsDialog'),
   themes: () => import('./ThemeDialog'), help: () => import('./HelpDialog'), midi: () => import('../controller/MidiSetupDialog'),
-  sampler: () => import('../library/SamplerDialog'), backing: () => import('../studio/BackingDialog'),
+  sampler: () => import('../library/SamplerDialog'), backing: () => import('../studio/BackingDialog'), lights: () => import('../controller/LightsDialog'),
 } satisfies Record<Exclude<DialogId, null>, () => Promise<{ default: React.ComponentType }>>;
 const DIALOGS = Object.fromEntries(Object.entries(LOADERS).map(([k, load]) => [k, lazy(load)])) as Record<string, React.ComponentType>;
 const TOOLS: { id: Exclude<DialogId, null>; label: string; icon: IconName }[] = [

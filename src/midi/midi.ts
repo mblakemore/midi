@@ -217,6 +217,8 @@ export const midi = {
     probes.add(fn); probePorts();
     return () => { probes.delete(fn); if (!probes.size) unprobe(); };
   },
+  /** Send nothing to the unit until the returned function is called. */
+  hush(): () => void { hushed++; return () => { hushed--; }; },
   inspect() {
     return {
       error: accessError,
@@ -244,8 +246,9 @@ export const midi = {
 };
 
 /* ---------- experimental LED echo ---------- */
+let hushed = 0;
 function echo(pad: number, velocity: number) {
-  if (!access || !profile || !getState().settings.ledEcho) return;
+  if (hushed || !access || !profile || !getState().settings.ledEcho) return;
   const m = profile.pads[pad];
   if (!m || m.kind !== 'note') return;
   const note = m.num - getState().settings.noteOffset;

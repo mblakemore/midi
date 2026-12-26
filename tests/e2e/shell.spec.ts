@@ -54,7 +54,7 @@ test('every screen and window opens without errors', async ({ page }) => {
     await expect(page.locator('main')).not.toBeEmpty();
     await expect(page.locator('.shell-crash')).toHaveCount(0);
   }
-  for (const d of ['projects', 'export', 'settings', 'themes', 'help', 'midi', 'sampler', 'backing']) {
+  for (const d of ['projects', 'export', 'settings', 'themes', 'help', 'midi', 'sampler', 'backing', 'lights']) {
     await show(page, { dialog: d });
     await expect(page.locator('dialog[open]')).toBeVisible();
     await page.keyboard.press('Escape');
