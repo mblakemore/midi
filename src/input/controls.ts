@@ -31,7 +31,7 @@ export function moveControl(id: ContinuousControlId, value: number, source: Inpu
 
   const { project, settings, trackId } = getState();
   const target = project.controls[id];
-  if (live.testing || target.type === 'none') { bus.emit('control', { id, value, source }); return; }
+  if (live.testing || live.captured || target.type === 'none') { bus.emit('control', { id, value, source }); return; }
   const key = target.type === 'param' ? target.param + '|' + (target.param.startsWith('track.') ? target.trackId ?? trackId : '') : 'cmd:' + target.command;
   const before = takeover.get(id);
   const prev = before?.target === key ? before : undefined;
@@ -54,7 +54,7 @@ export function moveControl(id: ContinuousControlId, value: number, source: Inpu
 
 export function pressControl(id: ButtonControlId, source: InputSource): void {
   bus.emit('control', { id, value: 1, source });
-  if (useLive.getState().testing) return;
+  if (useLive.getState().testing || useLive.getState().captured) return;
   const target = getState().project.controls[id];
   if (target.type === 'command') runCommand(target.command);
   else if (target.type === 'param') {

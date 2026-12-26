@@ -3,6 +3,7 @@ import { bus } from '../bus';
 import { describeInstrument } from '../instruments';
 import { getBacking } from '../music/backing';
 import { transport } from '../seq/transport';
+import { createProject } from '../defaults';
 import { DRUM_PIECES } from '../sounds/catalog';
 import { getState, useStore } from '../store';
 import type { FxId, ParamId, Project, TriggerOptions, VoiceHandle } from '../types';
@@ -34,6 +35,8 @@ export interface AudioEngine {
   setLive(param: Extract<ParamId, 'synth.cutoff' | 'synth.resonance'>, value: number): void;
   /** Metronome click. */
   click(time: number, accent: boolean): void;
+  /** Neutral mixer for the arcade: ignores the project's mutes, filter and levels but keeps the master volume. null gives the mixer back to the project. */
+  setGameMix(o: { bpm?: number; filter?: number } | null): void;
   /** Post-limiter analyser for visuals. null before init. */
   analyser: AnalyserNode | null;
   /** Peak 0..1 for a strip id, 'pads', 'backing' or 'master'. */
@@ -47,6 +50,8 @@ const RESUME_GRACE = 600; // ms a hit may wait for a suspended context to wake
 
 interface Core { ctx: AudioContext; graph: MixGraph; pool: VoicePool; cache: SampleCache; fx: LiveFx }
 
+let cleanMaster: Project['master'] | null = null;
+
 class Engine implements AudioEngine {
   ctx: AudioContext | null = null;
   ready = false;
@@ -58,6 +63,8 @@ class Engine implements AudioEngine {
   private clicks = new Set<{ osc: OscillatorNode; gain: GainNode; time: number }>();
   private known = new Set<string>();
   private streamNode: MediaStreamAudioDestinationNode | null = null;
+
+  private gameMix: { bpm: number; filter: number } | null = null;
 
   /** The master output node, for the take recorder. */
   get output(): AudioNode | null { return this.core?.graph.output ?? null; }
@@ -77,12 +84,12 @@ class Engine implements AudioEngine {
     const awake = this.wake(); // must be called inside the gesture, before the first await
     const { project, settings } = getState();
     const graph = await MixGraph.create(ctx, { live: true, ceiling: settings.masterCeiling });
-    graph.apply(project, false);
+    graph.apply(this.mixOf(project), false);
     graph.output.connect(ctx.destination);
     const cache = new SampleCache(ctx.sampleRate), pool = new VoicePool(ctx, graph, cache);
     const fx = new LiveFx(graph, {
-      bpm: () => getState().project.bpm,
-      untilGrid: (ticks) => (getState().playing ? Math.max(0, transport.nextGridTime(ticks)) : 0),
+      bpm: () => this.gameMix?.bpm ?? getState().project.bpm,
+      untilGrid: (ticks) => (!this.gameMix && getState().playing ? Math.max(0, transport.nextGridTime(ticks)) : 0),
     });
     pool.onDrop = (v) => this.hush(v.id);
     pool.setFilter(this.live.cutoff, this.live.resonance);
@@ -107,7 +114,7 @@ class Engine implements AudioEngine {
       if (s.project !== prev.project) {
         const removed = prev.project.tracks.filter((t) => !s.project.tracks.some((x) => x.id === t.id));
         for (const t of removed) this.stopAll(t.id);
-        graph.apply(s.project);
+        graph.apply(this.mixOf(s.project));
         if (s.project.pads !== prev.project.pads || s.project.tracks !== prev.project.tracks || s.project.backing.id !== prev.project.backing.id) this.warm(s.project);
       }
       if (s.settings.masterCeiling !== prev.settings.masterCeiling) graph.setCeiling(s.settings.masterCeiling);
@@ -117,6 +124,19 @@ class Engine implements AudioEngine {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
     window.addEventListener('pageshow', wake); window.addEventListener('focus', wake);
   }
+
+  private mixOf(p: Project): Project {
+    const g = this.gameMix;
+    if (!g) return p;
+    const clean = (cleanMaster ??= createProject().master);
+    return { ...p, bpm: g.bpm, padsVolume: 1, backing: { ...p.backing, volume: 0.8 }, tracks: p.tracks.map((t) => ({ ...t, solo: false })), master: { ...clean, volume: p.master.volume, filter: g.filter } };
+  }
+  setGameMix(o: { bpm?: number; filter?: number } | null): void {
+    this.gameMix = o && { bpm: o.bpm ?? this.gameMix?.bpm ?? 120, filter: clamp(o.filter ?? this.gameMix?.filter ?? 0.5, 0, 1) };
+    this.core?.graph.apply(this.mixOf(getState().project));
+  }
+  /** Where a game connects its own nodes. */
+  bus() { return this.core?.graph.target('pads') ?? null; }
 
   /** Render whatever the project can play, once per sound. */
   private warm(p: Project): void {
@@ -225,5 +245,6 @@ class Engine implements AudioEngine {
 
 const instance = new Engine();
 export const engine: AudioEngine = instance;
+export const gameBus = () => instance.bus();
 /** The node everything audible passes through. null before init. */
 export const masterOutput = (): AudioNode | null => instance.output;

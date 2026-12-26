@@ -212,7 +212,7 @@ function wakeAudio(source: InputSource) {
 
 /** pad 0..47. Emits bus pad:down, runs the pad's action honouring mode, choke, velocity curve, full level and note repeat, and reports to the recorder. */
 export function padDown(padIn: number, velocity: number, source: InputSource): void {
-  const { override, transpose, repeatRate, testing } = useLive.getState();
+  const { override, transpose, repeatRate, testing, captured } = useLive.getState();
   // Lessons use sixteen pads whichever bank the hardware is on.
   const pad = override ? padIn % 16 : padIn;
   if (pad < 0 || pad > 47) return;
@@ -220,7 +220,8 @@ export function padDown(padIn: number, velocity: number, source: InputSource): v
 
   const s = getState();
   const cfg = activePad(pad);
-  const v = s.fullLevel || cfg.fixedVelocity ? 1 : source === 'learn' ? velocity : applyCurve(velocity, s.settings.velocityCurve);
+  // Light touches come in very low on this hardware. Games need every hit to count, so they get a floor.
+  const v = captured ? 0.35 + 0.65 * Math.sqrt(Math.min(1, Math.max(0, velocity))) : s.fullLevel || cfg.fixedVelocity ? 1 : source === 'learn' ? velocity : applyCurve(velocity, s.settings.velocityCurve);
   heldPads.add(pad);
   bus.emit('pad:down', { pad, velocity: v, source, time: performance.now() });
   if (testing) { held.set(pad, { source, action: cfg.action, sounding: SILENT }); return; }

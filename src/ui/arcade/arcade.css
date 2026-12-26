@@ -1,0 +1,89 @@
+/* The stage is dark in every theme: games bring their own light. */
+.ar-stage { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #07060f; color: #f6f4ff; user-select: none; -webkit-user-select: none; --ink: rgb(9 7 20 / 0.72); --edge: rgb(255 255 255 / 0.14); }
+.ar-world, .ar-canvas { position: absolute; inset: 0; }
+.ar-stage kbd { padding: 0 4px; border-radius: 4px; background: rgb(255 255 255 / 0.13); font: 600 10px var(--font); }
+.ar-loading { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; background: radial-gradient(60% 60% at 50% 45%, color-mix(in srgb, var(--g1) 32%, #07060f), #07060f); }
+.ar-loading h1 { margin: 0; font: 850 clamp(34px, 6vw, 76px)/1 var(--font-display); letter-spacing: -0.02em; }
+.ar-loading p { margin: 0; opacity: 0.8; } .ar-loading i { width: 140px; height: 4px; margin-top: 18px; border-radius: 9px; background: linear-gradient(90deg, transparent, var(--g2), transparent) 0 0 / 60% 100% no-repeat rgb(255 255 255 / 0.12); animation: ar-load 1s linear infinite; }
+@keyframes ar-load { from { background-position: -140% 0; } to { background-position: 240% 0; } }
+
+/* ---- hud ---- */
+.ar-hud { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 12px 0 20px; background: linear-gradient(rgb(5 4 14 / 0.72), transparent); pointer-events: none; }
+.ar-where { display: grid; min-width: 0; line-height: 1.2; } .ar-where b { font: 750 16px/1.2 var(--font-display); white-space: nowrap; } .ar-where span { font-size: 13.5px; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-meters { display: flex; align-items: center; gap: 18px; margin-left: auto; font: 800 22px/1 var(--font-display); font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6); white-space: nowrap; }
+.ar-combo { color: var(--g2); animation: ar-pop 0.18s var(--ease); } @keyframes ar-pop { from { transform: scale(1.35); } }
+.ar-note { font-size: 17px; opacity: 0.9; }
+.ar-lives { display: flex; gap: 5px; } .ar-lives i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff8; } .ar-lives i.on { background: var(--g1); border-color: #fff; box-shadow: 0 0 10px var(--g1); }
+.ar-tools { display: flex; gap: 6px; pointer-events: auto; }
+.ar-tools button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--edge); border-radius: 12px; background: var(--ink); color: inherit; cursor: pointer; } .ar-tools button:hover { background: rgb(255 255 255 / 0.18); } .ar-tools button:disabled { opacity: 0.35; }
+.ar-progress { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgb(255 255 255 / 0.1); } .ar-progress i { display: block; height: 100%; transform-origin: 0 0; background: linear-gradient(90deg, var(--g1), var(--g2)); transition: scale 0.25s ease-out; }
+
+/* ---- words ---- */
+.ar-words { position: absolute; z-index: 11; left: 0; right: var(--words-right, 260px); bottom: 26px; display: grid; justify-items: center; gap: 10px; padding: 0 20px; pointer-events: none; text-align: center; }
+.ar-words p { margin: 0; }
+.ar-prompt { max-width: 34em; padding: 11px 22px; border-radius: 99px; background: var(--ink); border: 1px solid color-mix(in srgb, var(--g2) 55%, transparent); font: 700 clamp(16px, 1.5vw, 20px)/1.3 var(--font-display); box-shadow: 0 8px 30px rgb(0 0 0 / 0.4); animation: ar-in 0.25s ease-out; }
+.ar-caption { padding: 4px 12px; border-radius: 7px; background: rgb(0 0 0 / 0.72); font-size: 14.5px; }
+.ar-caption::before { content: '♪ '; color: var(--g2); }
+@keyframes ar-in { from { opacity: 0; transform: translateY(10px); } }
+.ar-banner { position: absolute; z-index: 9; left: 0; right: var(--words-right, 260px); padding: 0 16px; top: 24%; text-align: center; pointer-events: none; animation: ar-title 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); text-shadow: 0 4px 30px rgb(0 0 0 / 0.65); }
+.ar-banner h2 { margin: 0; font: 850 clamp(36px, 7vw, 92px)/1 var(--font-display); letter-spacing: -0.02em; } .ar-banner p { margin: 10px 0 0; font: 650 clamp(16px, 2vw, 24px)/1.3 var(--font-display); opacity: 0.92; }
+@keyframes ar-title { from { opacity: 0; transform: scale(0.92); } }
+.ar-count { position: absolute; z-index: 12; inset: 0; display: grid; place-content: center; pointer-events: none; font: 900 180px/1 var(--font-display); text-shadow: 0 0 60px var(--g1); animation: ar-count 0.5s ease-out both; } @keyframes ar-count { from { opacity: 0; transform: scale(1.4); } }
+
+/* ---- legend ---- */
+.ar-legend { position: absolute; z-index: 13; right: 14px; bottom: 14px; width: 236px; display: grid; gap: 8px; }
+.ar-legend.is-big { width: clamp(236px, 24vw, 330px); }
+.ar-stage:has(.ar-legend.is-big) { --words-right: clamp(250px, 26vw, 350px); }
+.ar-pads .sp-body { padding: 0; background: none; box-shadow: none; display: block; }
+.ar-pads .sp-heading, .ar-pads .sp-status { display: none; }
+.ar-pads .sp-grid { gap: 5px; padding: 6px; background: var(--ink); border: 1px solid var(--edge); border-radius: 15px; }
+.ar-pads .sp-pad { aspect-ratio: 1.12; padding: 2px 2.5px 4px; border-radius: 10px; }
+.ar-pads .sp-face { border-radius: 8px; grid-template-rows: minmax(0, 1fr) auto; }
+.ar-pads .sp-face > .sp-num { display: none; } .ar-pads .sp-face > .sp-key { display: block; top: 3px; right: 3px; padding: 0 3px; font-size: 8.5px; opacity: 0.75; }
+.ar-pads .sp-emoji { padding-top: 5px; font-size: 19px; } .is-big .ar-pads .sp-emoji { font-size: 23px; }
+.ar-pads .sp-label { font-size: 10px; line-height: 1.1; padding: 0 2px 4px; } .is-big .ar-pads .sp-label { font-size: 11px; }
+.ar-pads .sp-pad.is-dim { opacity: 0.2; }
+.ar-pads .sp-pad.is-next::after { inset: -3px; border-width: 2.5px; border-radius: 12px; box-shadow: 0 0 14px var(--next); animation: ar-next 0.9s ease-in-out infinite alternate; } @keyframes ar-next { to { opacity: 0.45; } }
+.ar-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 7px; border-radius: 15px; background: var(--ink); border: 1px solid var(--edge); }
+.ar-axis { flex: 1 1 44%; display: flex; align-items: center; gap: 7px; min-width: 0; padding: 3px 5px; border-radius: 10px; touch-action: none; cursor: grab; --v: 0.5; }
+.ar-axis svg { flex: none; width: 40px; } .ar-axis svg circle { fill: none; stroke: rgb(255 255 255 / 0.17); stroke-width: 4; stroke-linecap: round; }
+.ar-axis svg circle.on { stroke: var(--g2); stroke-dasharray: calc(270 * var(--v)) 360; } .ar-axis .cap { transform-origin: 24px 24px; transform: rotate(calc(-135deg + 270deg * var(--v))); }
+.ar-axis .cap circle { fill: #2b2938; stroke: #0007; stroke-width: 1; } .ar-axis .cap path { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.ar-axis .slot { flex: none; position: relative; width: 26px; height: 46px; border-radius: 7px; background: linear-gradient(0deg, var(--g2) calc(100% * var(--v)), rgb(255 255 255 / 0.16) 0) 50% 50% / 5px 100% no-repeat; } .ar-axis .slot i { position: absolute; left: 2px; right: 2px; bottom: calc(84% * var(--v)); height: 16%; min-height: 8px; border-radius: 3px; background: #f4f2fb; box-shadow: 0 2px 5px #000a; }
+.ar-axis .txt { min-width: 0; display: grid; font: 600 11.5px/1.2 var(--font); } .ar-axis .txt b { font-weight: 750; opacity: 0.75; white-space: nowrap; }
+.ar-key { flex: 1 1 44%; display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 4px 9px; border: 1px solid var(--edge); border-radius: 10px; background: rgb(255 255 255 / 0.09); color: inherit; font: 650 12px/1.15 var(--font); text-align: left; cursor: pointer; touch-action: none; } .ar-key b { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--g1); color: #fff; } .ar-key:active { transform: scale(0.96); background: rgb(255 255 255 / 0.25); }
+.is-pulse { animation: ar-pulse 0.8s ease-in-out infinite alternate; } @keyframes ar-pulse { from { box-shadow: 0 0 0 2px var(--g2); } to { box-shadow: 0 0 0 2px var(--g2), 0 0 18px var(--g2); } }
+@media (hover: none) { .ar-stage kbd, .ar-pads .sp-face > .sp-key { display: none !important; } }
+
+/* ---- cards ---- */
+.ar-veil { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: 70px 20px 20px; overflow: auto; background: rgb(5 4 14 / 0.62); animation: ar-in 0.2s; }
+.ar-veil.is-result { background: radial-gradient(60% 70% at 50% 50%, rgb(5 4 14 / 0.75), rgb(5 4 14 / 0.3)); }
+.ar-card { width: min(440px, 100%); padding: 26px; display: grid; gap: 12px; text-align: center; border-radius: 24px; background: rgb(18 15 38 / 0.94); border: 1px solid var(--edge); box-shadow: 0 24px 80px rgb(0 0 0 / 0.6); --surface-2: #2a2550; --line: #4a4380; --text: #f6f4ff; --text-dim: #bdb6dd; --bg-2: #14112a; }
+.ar-card h2 { margin: 0; font: 850 32px/1.1 var(--font-display); } .ar-card p { margin: 0; } .ar-card .sj-toggle { text-align: left; }
+.ar-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ar-stars { font-size: 54px; line-height: 1; } .ar-stars i { font-style: normal; color: rgb(255 255 255 / 0.15); } .ar-stars i.on { color: #ffd23f; text-shadow: 0 0 24px #ffd23f88; }
+.ar-total { font: 850 40px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ar-card dl { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; } .ar-card dt { font-size: 12.5px; opacity: 0.75; } .ar-card dd { margin: 0; font: 750 17px var(--font-display); }
+.ar-scores { margin: 0; padding: 0 20px; list-style: none; } .ar-scores li { display: flex; justify-content: space-between; } .ar-sign { display: flex; align-items: center; justify-content: center; gap: 10px; } .ar-sign input { width: 80px; text-align: center; text-transform: uppercase; }
+
+/* ---- phones held upright: the pads become the lower part of the screen ---- */
+@media (max-width: 720px) and (orientation: portrait) {
+  .ar-legend, .ar-legend.is-big { left: 0; right: 0; bottom: 0; width: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px; background: rgb(9 7 20 / 0.9); border-top: 1px solid var(--edge); }
+  .ar-pads { width: min(100%, 44dvh); margin-inline: auto; } .ar-pads .sp { --sp-max: none; } .ar-pads .sp-grid { padding: 0; border: 0; background: none; } .ar-pads .sp-pad { aspect-ratio: 1.3; }
+  .ar-controls { flex-wrap: wrap; gap: 4px; padding: 0; border: 0; background: none; } .ar-axis { flex: 1 1 86px; padding: 2px; gap: 5px; } .ar-axis svg { width: 32px; } .ar-axis .slot { width: 20px; height: 36px; } .ar-key { flex: 1 1 66px; min-width: 0; min-height: 36px; padding: 3px 6px; gap: 5px; font-size: 11px; } .ar-key b { width: 19px; height: 19px; }
+  .ar-axis .txt { font-size: 11px; overflow-wrap: normal; hyphens: auto; }
+  body:has(.ar-stage) .shell-toasts { top: 6px; left: 6px; right: 58px; justify-items: start; }
+  .ar-legend.is-card .ar-controls { display: none; }
+  .ar-stage, .ar-stage:has(.ar-legend.is-big) { --words-right: 0px; } .ar-words { bottom: auto; top: 68px; padding: 0 12px; } .ar-prompt { padding: 8px 16px; font-size: 15px; border-radius: 18px; }
+  .ar-where b { overflow: hidden; text-overflow: ellipsis; } .ar-lives { gap: 3px; } .ar-lives i { width: 9px; height: 9px; border-width: 1.5px; }
+  .ar-hud { gap: 10px; padding: 0 8px 0 12px; } .ar-meters { gap: 10px; font-size: 18px; } .ar-where { flex: 1; } .ar-tools button:first-child:not(:last-child) { display: none; }
+  .ar-veil { z-index: 14; place-items: start center; padding-top: 74px; } .ar-count { padding-bottom: 40dvh; font-size: 120px; }
+}
+/* Low, wide windows: keep the legend from filling the height. */
+@media (max-height: 560px) and (orientation: landscape) { .ar-legend, .ar-legend.is-big { width: min(236px, 42vw); max-height: calc(100dvh - 70px); bottom: 6px; right: 6px; gap: 4px; } .ar-pads .sp-pad { aspect-ratio: 1.35; } .ar-pads .sp-emoji { display: none; } .ar-pads .sp-label { grid-row: 1 / -1; align-self: center; } .ar-axis svg { width: 30px; } .ar-axis .slot { height: 32px; } }
+
+/* Messages must not cover the pads. */
+body:has(.ar-stage) .shell-toasts { top: 68px; bottom: auto; }
+/* A pad with words only shows them large. */
+.ar-pads .sp-emoji:empty + .sp-label { grid-row: 1 / -1; align-self: center; font-size: 12.5px; padding-bottom: 0; }
+.ar-pads .sp-label { overflow-wrap: normal; hyphens: auto; }

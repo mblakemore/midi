@@ -3,7 +3,7 @@ import { produce } from 'immer';
 import { createProject, DEFAULT_SETTINGS } from './defaults';
 import type { BankIndex, ControlId, PadConfig, Pattern, Project, Settings, Track } from './types';
 
-export type ViewId = 'play' | 'controller' | 'studio' | 'learn';
+export type ViewId = 'play' | 'controller' | 'studio' | 'learn' | 'arcade';
 export type DialogId = 'projects' | 'export' | 'settings' | 'midi' | 'themes' | 'sampler' | 'backing' | 'help' | 'lights' | null;
 export type Selection = { kind: 'pad'; pad: number } | { kind: 'control'; id: ControlId } | null;
 

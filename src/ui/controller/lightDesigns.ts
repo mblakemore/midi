@@ -1,6 +1,7 @@
 /** Ready-made colour designs for the real pads, plus the player's own. */
 import { nearestLed, validLights, type Lights } from '../../midi/padLights';
 import type { PadConfig, Theme } from '../../types';
+import { hallColor } from '../arcade/cabinets';
 
 const [OFF, RED, GREEN, BLUE, YELLOW, PURPLE, CYAN, WHITE] = [0, 1, 2, 3, 4, 5, 6, 7];
 const RAINBOW = [RED, YELLOW, GREEN, CYAN, BLUE, PURPLE];
@@ -39,12 +40,15 @@ export function shuffled(random: () => number = Math.random): Lights {
   });
 }
 
+/** The arcade hall: every pad in the colour of its cabinet. The same in all banks, because the arcade does not look at the bank. */
+const arcade = make((x, y) => { const color = hallColor(y * 4 + x), idle = color ? nearestLed(color) : OFF; return [idle, idle === WHITE ? YELLOW : idle === OFF ? CYAN : WHITE]; });
+
 export const DESIGNS: { id: string; name: string; emoji: string; lights: Lights }[] = [
   { id: 'rainbow', name: 'Rainbow', emoji: '🌈', lights: make((x, y, b) => [RAINBOW[(x + 3 - y + b * 2) % 6], WHITE]) },
   { id: 'pixels', name: 'Heart, smile, ghost', emoji: '👾', lights: make((x, y, b) => { const c = art([HEART, SMILE, GHOST][b], x, y); return [c, c === WHITE ? RED : c ? WHITE : [PURPLE, RED, CYAN][b]]; }) },
   { id: 'fire', name: 'Flames', emoji: '🔥', lights: make((x, y, b) => [y === 0 ? (b === 1 ? WHITE : YELLOW) : y === 1 ? ((x + b) % 2 ? YELLOW : RED) : y === 2 || (x + b) % 2 ? RED : OFF, y > 1 ? YELLOW : y === 0 && b === 1 ? RED : WHITE]) },
   { id: 'ocean', name: 'Ocean', emoji: '🌊', lights: make((x, y, b) => [y === 3 ? ((x + b) % 2 ? WHITE : CYAN) : y === 2 ? CYAN : BLUE, y === 3 ? BLUE : WHITE]) },
-  { id: 'arcade', name: 'Arcade', emoji: '🕹️', lights: make((x, y, b) => [(x + y) % 2 ? [CYAN, YELLOW, GREEN][b] : PURPLE, (x + y) % 2 ? RED : YELLOW]) },
+  { id: 'arcade', name: 'Arcade', emoji: '🕹️', lights: arcade },
   { id: 'melon', name: 'Watermelon', emoji: '🍉', lights: make((x, y, b) => [y === 0 ? GREEN : y === 1 ? WHITE : (x * 2 + y + b) % 5 === 0 ? OFF : RED, y === 1 ? GREEN : YELLOW]) },
   { id: 'target', name: 'Rings', emoji: '🎯', lights: make((x, y, b) => (ring(x, y) ? [[YELLOW, WHITE, CYAN][b], RED] : [[RED, BLUE, PURPLE][b], WHITE])) },
   { id: 'stealth', name: 'Dark until hit', emoji: '🥷', lights: make((x, y, b) => [OFF, RAINBOW[(x + y + b * 2) % 6]]) },

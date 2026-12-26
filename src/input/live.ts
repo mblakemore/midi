@@ -19,10 +19,12 @@ export interface LiveState {
   latched: ReadonlySet<number>;
   /** Setup test in progress: controls light up but run nothing. */
   testing: boolean;
+  /** The arcade has the controller: controls are reported on the bus and change nothing in the project. */
+  captured: boolean;
   cutoff: number;
   resonance: number;
 }
 export const useLive = create<LiveState>()(() => ({
   shift: false, repeatRate: null, knobBank: 0, faderBank: 0, transpose: 0, override: null, multi: null,
-  latched: new Set<number>(), testing: false, cutoff: 1, resonance: 0,
+  latched: new Set<number>(), testing: false, captured: false, cutoff: 1, resonance: 0,
 }));

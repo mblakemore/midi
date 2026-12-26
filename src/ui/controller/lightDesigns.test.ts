@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { makePad } from '../../defaults';
-import { validLights } from '../../midi/padLights';
+import { ARCADE } from '../../arcade/registry';
+import { nearestLed, validLights } from '../../midi/padLights';
+import { CABINET_PADS } from '../arcade/cabinets';
 import { THEMES } from '../shell/themes';
 import { DESIGNS, fromPads, fromTheme, parseStored, shuffled } from './lightDesigns';
 
@@ -14,6 +16,11 @@ describe('light designs', () => {
     const pads = Array.from({ length: 48 }, () => makePad());
     pads[5] = makePad({ type: 'command', command: 'play' }, '#25e06a');
     const l = fromPads(pads); expect([l.idle[5], l.hit[5], l.idle[6]]).toEqual([2, 7, 0]);
+  });
+  it('arcade shows the colour of every cabinet, in every bank', () => {
+    const l = DESIGNS.find((d) => d.id === 'arcade')!.lights;
+    ARCADE.forEach((g, i) => { for (const bank of [0, 16, 32]) expect(l.idle[bank + CABINET_PADS[i]], g.id).toBe(nearestLed(g.color)); });
+    expect(l.idle[1]).toBe(0); expect(new Set(l.idle).size).toBeGreaterThan(4);
   });
   it('survives damaged storage', () => {
     expect(parseStored('{oops')).toEqual({ draft: null, saved: [] });

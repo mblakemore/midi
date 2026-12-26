@@ -22,13 +22,14 @@ import TopBar, { MenuItem } from './TopBar';
 import Tour from './Tour';
 import './shell.css';
 
-const VIEW_LOADERS = { studio: () => import('../studio/StudioView'), learn: () => import('../learn/LearnView') };
-const StudioView = lazy(VIEW_LOADERS.studio), LearnView = lazy(VIEW_LOADERS.learn);
+const VIEW_LOADERS = { studio: () => import('../studio/StudioView'), learn: () => import('../learn/LearnView'), arcade: () => import('../arcade/ArcadeView') };
+const StudioView = lazy(VIEW_LOADERS.studio), LearnView = lazy(VIEW_LOADERS.learn), ArcadeView = lazy(VIEW_LOADERS.arcade);
 const VIEWS: Record<ViewId, { label: string; short?: string; icon: IconName; View: React.ComponentType }> = {
   play: { label: 'Play', icon: 'pads', View: PerformView },
   controller: { label: 'Controller', short: 'Pads', icon: 'controller', View: ControllerView },
   studio: { label: 'Studio', icon: 'studio', View: StudioView },
   learn: { label: 'Learn', icon: 'learn', View: LearnView },
+  arcade: { label: 'Arcade', icon: 'arcade', View: ArcadeView },
 };
 const LOADERS = {
   projects: () => import('../projects/ProjectsDialog'), export: () => import('../projects/ExportDialog'), settings: () => import('./SettingsDialog'),
@@ -46,7 +47,7 @@ function useBoot() {
   useEffect(() => { void initPersistence(); return installKeyboard(); }, []);
   useEffect(() => {
     // A short address to type on another machine: …/midi/#debug
-    const read = () => { if (location.hash === '#debug') openSetup('debug'); };
+    const read = () => { if (location.hash === '#debug') openSetup('debug'); else if (location.hash.startsWith('#arcade')) getState().set({ view: 'arcade' }); }; // #arcade/<game>/<level> opens a game
     read();
     addEventListener('hashchange', read);
     return () => removeEventListener('hashchange', read);

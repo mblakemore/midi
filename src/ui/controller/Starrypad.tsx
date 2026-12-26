@@ -58,14 +58,14 @@ const Pad = memo(function Pad({ pad, mode, highlight, dim }: { pad: number; mode
   const second = shift ? SHIFT_PADS[pad % 16] : undefined;
   const n = (pad % 16) + 1;
   const cls = 'sp-pad' + ((painting ? picked : selected) ? ' is-selected' : '') + (latched ? ' is-latched' : '') + (dim || override === null ? ' is-dim' : '') + (highlight ? ' is-next' : '')
-    + (shown.action.type === 'none' ? ' is-empty' : '') + (shift ? ' is-shift' : '') + (second?.on?.() ? ' is-on' : '');
+    + (shown.action.type === 'none' && !override ? ' is-empty' : '') + (shift ? ' is-shift' : '') + (second?.on?.() ? ' is-on' : '');
   const style = { '--c': shown.color, ...(highlight ? { '--next': highlight } : {}) } as CSSProperties;
   const inner = (
     <span className="sp-face">
       <span className="sp-num">{n}</span>
       {mode !== 'static' && !shift && <kbd className="sp-key" aria-hidden="true">{PAD_KEYS[pad % 16]}</kbd>}
       {shift ? <span className="sp-second">{second?.label ?? ''}</span> : <>
-        <span className="sp-emoji" aria-hidden="true">{emoji}</span>
+        <span className="sp-emoji" aria-hidden="true">{emoji.trim()}</span>
         <span className="sp-label">{label || (mode === 'edit' ? 'Empty' : '')}</span>
       </>}
     </span>

@@ -24,6 +24,7 @@ const PATHS = {
   controller: <><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="6.5" cy="9" r="1.2"/><path d="M6.5 13v3"/><path d="M11 9h2M15.5 9h2M11 12h2M15.5 12h2M11 15h2M15.5 15h2" strokeWidth="2.4"/></>,
   studio: <><path d="M3 6.5h7M13 6.5h3M19 6.5h2M3 12h3M9 12h8M20 12h1M3 17.5h5M11 17.5h2.5M16.5 17.5H21" strokeWidth="3"/></>,
   learn: <><path d="M12 4.5 2.5 9 12 13.5 21.5 9z"/><path d="M6.5 11.2V16c3 2.7 8 2.7 11 0v-4.8"/><path d="M21.5 9v5.5"/></>,
+  arcade: <><path d="M7 3.5h10l1.5 6-1.5 3v8H7v-8l-1.5-3z"/><path d="M8.5 6.5h7l.6 3H7.9zM7 12.5h10"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor" stroke="none"/></>,
   library: <><path d="M3 12h1.5M7.2 8v8M10.4 4.5v15M13.6 9v6M16.8 6.5v11M20 10.5v3" strokeWidth="2.2"/></>,
   projects: <><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2.3 2.5h7.5A2.5 2.5 0 0 1 21 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"/></>,
   export: <><path d="M12 4v10.5M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5V18A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-1.5"/></>,

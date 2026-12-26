@@ -11,6 +11,10 @@ export default defineConfig({
   base: './',
   define: { __BUILD__: JSON.stringify(build) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // Several servers for one project each need a cache of their own.
+  cacheDir: process.env.VITE_CACHE || 'node_modules/.vite',
+  // NO_HMR=1: pages are never reloaded under a running test while other files change.
+  server: process.env.NO_HMR ? { hmr: false } : {},
   plugins: [
     react(),
     VitePWA({

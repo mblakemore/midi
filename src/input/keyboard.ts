@@ -2,6 +2,7 @@
 import { getState } from '../store';
 import type { CommandId } from '../types';
 import { runCommand } from './commands';
+import { useLive } from './live';
 import { padDown, padUp, releaseHeld } from './perform';
 
 export const PAD_KEYS = ['Z', 'X', 'C', 'V', 'A', 'S', 'D', 'F', 'Q', 'W', 'E', 'R', '1', '2', '3', '4'];
@@ -30,6 +31,7 @@ export function installKeyboard(): () => void {
     if (e.defaultPrevented || isTyping(e.target) || getState().dialog) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (e.ctrlKey || e.metaKey) {
+      if (useLive.getState().captured) return;
       if (e.altKey || (key !== 'z' && key !== 'y')) return;
       e.preventDefault();
       runCommand(key === 'y' || e.shiftKey ? 'redo' : 'undo');
@@ -44,6 +46,7 @@ export function installKeyboard(): () => void {
       padDown(pad, e.shiftKey ? 1 : 0.8, 'keyboard');
       return;
     }
+    if (useLive.getState().captured) return; // the arcade has its own keys
     const cmd = SHORTCUTS[key];
     if (!cmd || e.repeat) return;
     if (key === ' ' && wantsSpace(e.target)) return;
