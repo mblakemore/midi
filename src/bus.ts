@@ -16,6 +16,8 @@ export interface BusEvents {
   beat: { beat: number; bar: number };
   'transport:start': Record<string, never>;
   'transport:stop': Record<string, never>;
+  /** Start the open lesson again from the top. */
+  'lesson:restart': Record<string, never>;
   toast: { text: string; kind?: 'info' | 'success' | 'error' | 'fun'; action?: { label: string; run: () => void } };
 }
 

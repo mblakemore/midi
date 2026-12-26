@@ -102,7 +102,7 @@ export type CommandId =
   | 'play' | 'stop' | 'record' | 'tap' | 'metronome' | 'undo' | 'redo' | 'panic' | 'catch'
   | 'nextPattern' | 'prevPattern' | 'nextTrack' | 'prevTrack' | 'muteTrack' | 'soloTrack'
   | 'bankA' | 'bankB' | 'bankC' | 'nextBank' | 'octaveUp' | 'octaveDown' | 'fullLevel' | 'noteRepeat'
-  | 'surprise' | 'nextTheme' | 'nextVisual' | 'cheatSheet' | 'captureStart';
+  | 'surprise' | 'nextTheme' | 'nextVisual' | 'cheatSheet' | 'captureStart' | 'restartLesson';
 
 /* ---------- song data ---------- */
 export interface NoteEvent {

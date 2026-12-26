@@ -114,6 +114,7 @@ export default function Player({ lesson, onExit, onOpen }: { lesson: LearnLesson
     else void begin(mode, range, speed);
   }, [begin, mode, range, speed]);
   const toggleRef = useRef(toggle); toggleRef.current = toggle;
+  const restartRef = useRef(() => {}); restartRef.current = () => { if (!timing) go(); };
 
   /* ---- take over the pads while the lesson is open, and always give them back ---- */
   useEffect(() => {
@@ -135,6 +136,7 @@ export default function Player({ lesson, onExit, onOpen }: { lesson: LearnLesson
       }),
       // Play on the Starrypad, the space bar or the top bar runs the lesson, not the project.
       bus.on('transport:start', () => queueMicrotask(() => { quiet(); toggleRef.current(); })),
+      bus.on('lesson:restart', () => restartRef.current()),
       bus.on('transport:stop', () => { if (!own && session.current?.state === 'running') { session.current.pause(); setPhase('paused'); } }),
     ];
     const hide = () => { if (document.hidden && session.current?.state === 'running') { session.current.pause(); setPhase('paused'); } };

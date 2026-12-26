@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, hitPad, installFakeMidi, test } from './fixtures';
+import { cc, expect, hitPad, installFakeMidi, test } from './fixtures';
 
 /** Straight to the Learn screen with sound on and the fake Starrypad connected. */
 async function openLearn(page: Page) {
@@ -134,4 +134,33 @@ test('the timing test measures a steady delay and corrects for it', async ({ pag
   const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}').prefs.calibration as number, LEARN_KEY);
   expect(saved).toBeGreaterThan(0.04);
   expect(saved).toBeLessThan(0.18);
+});
+
+test('a controller button can be set to restart the lesson', async ({ page }) => {
+  await openLearn(page);
+  await page.evaluate(() => (window as never as { __starjam: { store: { getState(): { set(p: object): void } } } }).__starjam.store.getState().set({ view: 'controller' }));
+  await cc(page, 27, 127); await cc(page, 27, 0);
+  const panel = page.locator('.sc-panel');
+  await expect(panel.getByRole('heading', { name: 'Button B' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Restart lesson' }).click();
+  await expect(panel.getByRole('button', { name: 'Restart lesson' })).toHaveAttribute('aria-pressed', 'true');
+  await cc(page, 27, 127); await cc(page, 27, 0);
+  await expect(page.getByText('Open a lesson first.')).toBeVisible();
+
+  await page.getByTestId('tab-learn').first().click();
+  await lesson(page, 'first-boom').click();
+  const player = page.locator('.lr-player'), points = page.locator('.lr-points');
+  await page.getByTestId('start-practice').click();
+  await expect(player).toHaveAttribute('data-phase', 'running');
+  await page.waitForTimeout(2000); // hits during the lead-in are ignored
+  await hitPad(page, 0);
+  await expect(points).toContainText('points');
+  await cc(page, 27, 127); await cc(page, 27, 0);
+  await expect(points).toHaveText('');
+  await expect(player).toHaveAttribute('data-phase', 'running');
+  // From a pause it also starts from the top.
+  await page.getByTestId('lesson-toggle').click();
+  await expect(player).toHaveAttribute('data-phase', 'paused');
+  await cc(page, 27, 127); await cc(page, 27, 0);
+  await expect(player).toHaveAttribute('data-phase', 'running');
 });

@@ -6,6 +6,7 @@ import { getState } from '../store';
 import type { BankIndex, CommandId, VisualId } from '../types';
 import { startTake, stopTake } from '../ui/projects/takes';
 import { THEMES, applyTheme } from '../ui/shell/themes';
+import { useLive } from './live';
 import { panic, releaseHeld } from './perform';
 
 type Info = { name: string; emoji: string; group: string; shortcut?: string };
@@ -32,6 +33,7 @@ export const COMMANDS: Record<CommandId, Info> = {
   octaveDown: c('Octave down', '🔽', 'Pads', '['),
   fullLevel: c('Full level', '💪', 'Pads', 'L'),
   noteRepeat: c('Note repeat', '🔁', 'Pads', 'N'),
+  restartLesson: c('Restart lesson', '🔄', 'Handy'),
   undo: c('Undo', '↩️', 'Handy', 'Ctrl Z'),
   redo: c('Redo', '↪️', 'Handy', 'Ctrl Shift Z'),
   panic: c('Silence everything', '🤫', 'Handy', 'P'),
@@ -130,5 +132,9 @@ export function runCommand(id: CommandId): void {
     }
     case 'cheatSheet': return s.set({ cheatSheet: !s.cheatSheet });
     case 'captureStart': return void capture();
+    case 'restartLesson':
+      // The pads are taken over exactly while a lesson is open.
+      if (!useLive.getState().override) return toast('Open a lesson first. This button then starts it again.');
+      return bus.emit('lesson:restart', {});
   }
 }

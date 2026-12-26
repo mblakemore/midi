@@ -48,7 +48,7 @@ const PARAMS = keys<ParamId>({
 const COMMANDS = keys<CommandId>({
   play: 1, stop: 1, record: 1, tap: 1, metronome: 1, undo: 1, redo: 1, panic: 1, catch: 1, nextPattern: 1, prevPattern: 1, nextTrack: 1, prevTrack: 1,
   muteTrack: 1, soloTrack: 1, bankA: 1, bankB: 1, bankC: 1, nextBank: 1, octaveUp: 1, octaveDown: 1, fullLevel: 1, noteRepeat: 1, surprise: 1,
-  nextTheme: 1, nextVisual: 1, cheatSheet: 1, captureStart: 1,
+  nextTheme: 1, nextVisual: 1, cheatSheet: 1, captureStart: 1, restartLesson: 1,
 });
 const QUALITIES = Object.keys(CHORDS) as (keyof typeof CHORDS)[];
 const SCALE_IDS = Object.keys(SCALES) as (keyof typeof SCALES)[];
