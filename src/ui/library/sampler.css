@@ -1,0 +1,51 @@
+.smp { display: grid; gap: 14px; }
+.smp-error { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--bad) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--bad) 60%, transparent); }
+.smp-source { display: grid; gap: 14px; }
+.smp-mic { display: grid; justify-items: center; gap: 4px; padding: 30px 20px 26px; border: 0; border-radius: var(--radius); background: var(--bg-2); cursor: pointer; }
+.smp-mic > span { display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: 12px; border-radius: 50%; background: var(--bad); color: #fff; box-shadow: 0 0 calc(44px * var(--glow)) color-mix(in srgb, var(--bad) 45%, transparent), inset 0 2px 0 rgb(255 255 255 / 0.25); transition: transform 0.18s var(--ease); }
+.smp-mic:hover > span { transform: scale(1.06); } .smp-mic:active > span { transform: scale(0.95); }
+.smp-mic b { font: 750 20px var(--font-display); }
+.smp small { color: var(--text-dim); font-size: 13.5px; font-weight: 400; }
+.smp-file { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 76px; padding: 12px; border: 2px dashed var(--line); border-radius: var(--radius); background: none; text-align: left; cursor: pointer; }
+.smp-file:hover { border-color: var(--accent); background: var(--bg-2); }
+.smp-file span { display: grid; }
+.smp-recording { display: grid; justify-items: center; gap: 18px; padding: 10px 0 4px; }
+.smp-clock { display: flex; align-items: center; gap: 12px; font: 750 30px var(--font-display); font-variant-numeric: tabular-nums; }
+.smp-clock i { width: 14px; height: 14px; border-radius: 50%; background: var(--bad); animation: smp-breathe 1.6s ease-in-out infinite; }
+@keyframes smp-breathe { 50% { opacity: 0.35; } }
+.smp-recording canvas { width: 100%; height: 130px; border-radius: var(--radius); background: var(--bg-2); color: var(--bad); }
+.smp-stop { min-width: 160px; min-height: 50px; font-size: 17px; }
+.smp-edit { display: grid; gap: 16px; }
+.smp-wave { position: relative; height: 150px; margin: 0 12px; border-radius: 4px; background: var(--bg-2); touch-action: pan-y; }
+.smp-wave canvas { display: block; width: 100%; height: 100%; color: var(--text-dim); }
+.smp-handle { position: absolute; top: 0; bottom: 0; width: 36px; margin-left: -18px; cursor: ew-resize; touch-action: none; }
+.smp-handle::before { content: ''; position: absolute; left: 17px; top: 0; bottom: 0; width: 2px; background: var(--text); }
+.smp-handle i { position: absolute; bottom: 0; width: 18px; height: 34px; background: var(--text); }
+.smp-handle i::after { content: ''; position: absolute; inset: 11px 7px; border-inline: 1.5px solid var(--bg); }
+.smp-handle.start i { right: 18px; border-radius: 9px 0 0 9px; } .smp-handle.end i { left: 18px; border-radius: 0 9px 9px 0; }
+.smp-head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent-2); pointer-events: none; }
+.smp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.smp-bar .sj-btn.primary { min-width: 104px; }
+.smp-length { flex: 1; padding-left: 6px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.smp-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; padding: 8px 0; border-block: 1px solid var(--line); }
+.smp-range { display: grid; grid-template-columns: max-content 1fr 48px; white-space: nowrap; align-items: center; gap: 10px; min-height: 40px; font-weight: 650; }
+.smp-range input { width: 100%; min-width: 0; }
+.smp-range output { font-size: 13px; font-weight: 400; color: var(--text-dim); font-variant-numeric: tabular-nums; text-align: right; }
+.smp-look { display: flex; align-items: flex-end; gap: 14px; }
+.smp-emoji { width: 62px; height: 62px; padding: 0; border: 2px solid var(--c); border-radius: 16px; font-size: 28px; line-height: 1; background: color-mix(in srgb, var(--c) 24%, var(--bg)); cursor: pointer; }
+.smp-emojis { display: grid; grid-template-columns: repeat(4, 44px); gap: 4px; min-width: 0; }
+.smp-emojis button { height: 44px; border: 0; border-radius: var(--radius-sm); background: none; font-size: 23px; cursor: pointer; }
+.smp-emojis button:hover, .smp-emojis button[aria-pressed='true'] { background: var(--surface-2); }
+.smp-name { flex: 1; min-width: 0; }
+.smp-colors { display: flex; gap: 6px; }
+.smp-colors button { width: 28px; height: 38px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; }
+.smp-colors button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.smp-save { display: flex; justify-content: space-between; gap: 10px; }
+.smp-save .sj-btn { min-height: 44px; }
+.smp-padpanel { display: grid; gap: 8px; width: 290px; }
+@media (max-width: 560px) {
+  .smp-options { grid-template-columns: 1fr; }
+  .smp-look { flex-wrap: wrap; } .smp-name { flex: 1 0 calc(100% - 80px); }
+  .smp-look > .sj-field:last-child, .smp-colors { width: 100%; } .smp-colors button { flex: 1; }
+  .smp-save .sj-btn { padding-inline: 12px; }
+}

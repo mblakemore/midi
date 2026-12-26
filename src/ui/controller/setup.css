@@ -1,0 +1,65 @@
+.ms { display: grid; gap: 16px; min-height: 440px; align-content: start; }
+.ms > * { min-width: 0; }
+.ms > .sj-segment { justify-self: start; }
+.ms-tabs { overflow-x: auto; }
+.ms-tabs button, .ms .sj-segment button { min-height: 36px; }
+.ms h3 { margin: 0 0 8px; font: 750 17px var(--font-display); }
+.ms p { margin: 8px 0; }
+.ms-status { padding: 22px 24px; border-radius: var(--radius); background: var(--bg-2); }
+.ms-status h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.ms-status h3::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--text-dim); }
+.ms-status.good h3::before { background: var(--good); box-shadow: 0 0 calc(12px * var(--glow)) var(--good); }
+.ms-status.warn h3::before { background: var(--warn); }
+.ms-status.bad h3::before { background: var(--bad); }
+.ms-status :is(ol, ul) { margin: 10px 0 16px; padding-left: 22px; }
+.ms-status li { margin: 6px 0; }
+.ms-status .sj-row { margin-top: 16px; flex-wrap: wrap; }
+.ms-test { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px; align-items: center; }
+.ms-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ms-steps li { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 10px; border: 2px solid transparent; border-radius: var(--radius-sm); background: var(--bg-2); color: var(--text-dim); }
+.ms-steps li > span { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); font-weight: 800; }
+.ms-steps li > div { flex: 1; display: grid; }
+.ms-steps li.now { border-color: var(--accent); color: var(--text); }
+.ms-steps li.done > span { background: var(--good); color: var(--bg); }
+.ms-steps small { color: var(--text-dim); }
+.ms-note { min-height: 44px; }
+.ms-listen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 58px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-2); }
+.ms-gap, .ms-grow { flex: 1; }
+.ms-pulse { width: 14px; height: 14px; border-radius: 50%; background: var(--bad); animation: ms-pulse 1.2s ease-in-out infinite; }
+@keyframes ms-pulse { 50% { opacity: 0.35; transform: scale(0.75); } }
+.ms-map { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.ms-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ms-map button { display: grid; align-content: center; justify-items: center; width: 100%; min-height: 58px; padding: 4px; border: 2px solid color-mix(in srgb, var(--c) 55%, var(--surface)); border-radius: var(--radius-sm); background: var(--bg-2); cursor: pointer; }
+.ms-map button:hover { border-color: var(--c); }
+.ms-map button.on { border-color: var(--text); background: color-mix(in srgb, var(--c) 40%, var(--bg-2)); }
+.ms-map b { font-size: 13px; }
+.ms-map small { font-size: 12px; color: var(--text-dim); }
+.ms-ctls { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 8px; }
+.ms-ctls button { min-height: 46px; }
+.ms-ctls select { width: 100%; margin-top: 4px; font-size: 12.5px; }
+.ms-log { height: 380px; overflow: auto; border-radius: var(--radius-sm); background: var(--bg-2); }
+.ms-log ol { margin: 0; padding: 8px 14px; list-style: none; font-size: 13.5px; }
+.ms-log li { display: flex; gap: 12px; padding: 3px 0; }
+.ms-log li b { width: 28px; color: var(--accent-2); }
+.ms-log li span { flex: 1; }
+.ms-log code { font: 13px var(--mono); color: var(--text-dim); }
+.ms-tune { display: grid; gap: 24px; }
+.ms-curve-row { display: flex; gap: 24px; justify-content: space-between; }
+.ms-curve { flex: none; width: 150px; }
+.ms-curve path { fill: none; stroke: var(--line); }
+.ms-curve .line { stroke: var(--accent); stroke-width: 2.5; }
+.ms-curve circle { fill: var(--accent-2); opacity: 0; }
+.ms-check { display: flex; gap: 12px; min-height: 40px; padding: 6px 0; cursor: pointer; }
+.ms-check input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.ms-check span { display: grid; }
+.ms-check small { color: var(--text-dim); font-size: 13.5px; }
+.ms-shift { flex-wrap: wrap; }
+.ms-shift output { min-width: 48px; text-align: center; font: 800 20px var(--font-display); }
+.ms-selects { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+@media (max-width: 720px) {
+  .ms-tabs .sj-segment button { padding-inline: 8px; font-size: 13.5px; }
+  .ms-test, .ms-map { grid-template-columns: minmax(0, 1fr); }
+  .ms-curve-row { flex-direction: column; gap: 10px; }
+  .ms-tune .sj-segment { display: grid; grid-template-columns: 1fr 1fr; }
+  .ms-status { padding: 16px; }
+}

@@ -1,0 +1,83 @@
+.perform { container: perform / inline-size; position: relative; display: grid; grid-template: 'launch launch' auto 'stage deck' minmax(0, 1fr) 'dock dock' auto / minmax(0, 1fr) 304px; gap: 14px 22px; height: 100%; padding: 6px 22px 16px 14px; }
+.perform-stage { grid-area: stage; container-type: size; display: grid; place-items: center; min-height: 0; }
+.perform-unit { width: min(100cqw, 150cqh); max-height: 100cqh; }
+.perform-unit.square { width: min(100cqw, 100cqh); }
+
+/* ---------- pattern launcher ---------- */
+.perform-launch { grid-area: launch; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+.perform-launch button { flex: none; cursor: pointer; border: 0; }
+.perform-launch .tile { position: relative; display: grid; grid-template-rows: auto 24px; gap: 4px; width: 148px; min-height: 58px; padding: 7px 11px 8px; border-radius: var(--radius-sm); overflow: hidden; text-align: left; color: var(--text); background: color-mix(in srgb, var(--c) 17%, color-mix(in srgb, var(--surface) 88%, transparent)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 48%, transparent); transition: transform 0.1s; }
+.perform-launch .tile:hover { box-shadow: inset 0 0 0 2px var(--c); }
+.perform-launch .tile:active { transform: scale(0.97); }
+.perform-launch .tile::before { content: ''; position: absolute; inset: 0; width: var(--at); background: color-mix(in srgb, var(--c) 32%, transparent); }
+.perform-launch .tile > * { position: relative; }
+.perform-launch .top { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.2; }
+.perform-launch .top b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.perform-launch .tile svg:not(.sj-icon) { display: block; width: 100%; height: 24px; }
+.perform-launch em { font-style: normal; font-size: 12px; color: var(--text-dim); align-self: center; }
+.perform-launch .picked { box-shadow: inset 0 0 0 2.5px var(--c); }
+.perform-launch .live { box-shadow: inset 0 0 0 2.5px var(--c), 0 0 calc(18px * var(--glow)) color-mix(in srgb, var(--c) 45%, transparent); }
+.perform-launch .queued { animation: perform-queue 0.45s ease-in-out infinite alternate; }
+@keyframes perform-queue { to { box-shadow: inset 0 0 0 2.5px var(--text); } }
+.perform-launch .add { display: grid; place-items: center; width: 52px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: inset 0 0 0 1.5px var(--line); }
+.perform-launch .add:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* ---------- right-hand deck ---------- */
+.perform-deck { grid-area: deck; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-height: 0; }
+.perform-now { display: flex; align-items: center; gap: 14px; min-height: 66px; text-shadow: 0 1px 10px var(--bg), 0 0 3px var(--bg); }
+.perform-now > span { flex: none; width: 58px; font-size: 46px; line-height: 1; text-align: center; text-shadow: none; }
+.perform-now div { min-width: 0; }
+.perform-now b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 27px/1.15 var(--font-display); letter-spacing: -0.02em; }
+.perform-now small { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.perform-fx header { display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin-bottom: 6px; }
+.perform-fx header b { font-size: 14px; text-shadow: 0 0 6px var(--bg); }
+.perform-fx header button { min-height: 36px; padding: 4px 14px; border-radius: 99px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); font-size: 13px; font-weight: 700; cursor: pointer; }
+.perform-fx header button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.perform-fx .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.perform-fx .keys button { position: relative; display: grid; justify-items: center; align-content: center; gap: 7px; min-height: 82px; padding: 8px 4px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: inset 0 0 0 1px var(--line), inset 0 1.5px 0 rgb(255 255 255 / 0.08), 0 4px 0 color-mix(in srgb, var(--c) 62%, #000); transition: transform 0.07s, box-shadow 0.07s, background 0.1s; }
+.perform-fx .keys svg { width: 40px; fill: none; stroke: color-mix(in srgb, var(--c) 78%, var(--text)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.perform-fx .keys button:hover { background: var(--surface-2); }
+.perform-fx .keys .on { transform: translateY(4px); background: var(--c); color: #120d1f; box-shadow: 0 0 calc(28px * var(--glow)) color-mix(in srgb, var(--c) 70%, transparent); }
+.perform-fx .keys .on svg { stroke: #120d1f; }
+.perform-fx .keys .on:hover { background: var(--c); }
+.perform-macros { display: flex; justify-content: space-between; padding: 12px 10px 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.perform-macros .sj-knob { min-width: 64px; }
+
+/* ---------- dock ---------- */
+.perform-dock { grid-area: dock; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.perform-dock .group { display: flex; align-items: center; gap: 8px; }
+.perform-dock .cap { font-size: 13px; font-weight: 700; text-shadow: 0 0 6px var(--bg); }
+.perform-dock .octave .cap { display: flex; gap: 6px; } .perform-dock .octave b { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.perform-dock .sj-btn, .perform-dock .sj-input { min-height: 42px; } .perform-dock .sj-segment button { min-width: 42px; min-height: 36px; }
+.perform-dock > .sj-pop { margin-left: auto; }
+.perform-repeat { display: flex; } .perform-repeat .sj-btn { border-radius: var(--radius-sm) 0 0 var(--radius-sm); border-right: 0; } .perform-repeat select.sj-input { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; width: 122px; padding: 6px 8px; }
+.perform-surprise { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 304px; min-height: 50px; padding: 8px 20px; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 800 17px var(--font-display); cursor: pointer; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.2), 0 0 calc(26px * var(--glow)) color-mix(in srgb, var(--accent) 45%, transparent); transition: transform 0.12s var(--ease); }
+.perform-surprise:hover { filter: brightness(1.08); } .perform-surprise:active { transform: scale(0.96); }
+.perform-surprise i { font-style: normal; }
+.perform-surprise:active .sj-icon { transform: rotate(40deg); }
+
+/* The sounds drawer narrows this view without changing the window, so the dock follows its own width. */
+@container perform (max-width: 1150px) { .perform-dock .sj-btn span { display: none; } .perform-dock .octave .cap { font-size: 0; } .perform-dock .octave b { font-size: 14px; } .perform-surprise { flex: 1 0 200px; width: auto; max-width: 304px; white-space: nowrap; } }
+@media (max-width: 1240px) { .perform { grid-template-columns: minmax(0, 1fr) 250px; gap: 12px 16px; } .perform-fx .keys button { min-height: 68px; font-size: 12.5px; } .perform-macros { padding: 10px 4px 8px; } .perform-macros .sj-knob { min-width: 0; } .perform-macros .sj-knob svg { width: 52px; height: 52px; } .perform-surprise { width: 250px; } .perform-dock .sj-btn span { display: none; } .perform-dock .octave .cap { font-size: 0; } .perform-dock .octave b { font-size: 14px; } }
+@media (max-height: 800px) { .perform-deck { gap: 12px; } .perform-fx .keys button { min-height: 60px; gap: 3px; } .perform-now { min-height: 52px; } }
+@media (min-width: 981px) and (max-width: 1240px) {
+  .shell:has(.shell-drawer) .perform { grid-template: 'launch' auto 'stage' auto 'dock' auto 'deck' auto / minmax(0, 1fr); align-content: start; height: auto; min-height: 100%; }
+  .shell:has(.shell-drawer) .perform-stage { container-type: normal; } .shell:has(.shell-drawer) .perform-unit { width: 100%; max-height: none; }
+}
+@media (max-width: 980px) {
+  .perform { grid-template: 'launch' auto 'stage' auto 'dock' auto 'deck' auto / minmax(0, 1fr); align-content: start; height: auto; min-height: 100%; }
+  .perform-stage { container-type: normal; } .perform-unit { width: 100%; max-height: none; } .perform-dock { flex-wrap: wrap; } .perform-surprise { flex: 1 0 200px; }
+}
+@media (max-width: 720px) {
+  .perform { grid-template: 'launch' auto 'stage' auto 'dock' auto 'deck' auto / minmax(0, 1fr); gap: 10px; padding: 4px 12px 14px; height: auto; align-content: start; }
+  .perform-stage { container-type: normal; } .perform-unit.square { width: min(100%, 58dvh); max-height: none; }
+  .perform-launch { margin: 0 -12px; padding: 2px 12px; } .perform-launch .tile { width: 118px; grid-template-rows: auto 16px; min-height: 48px; padding: 6px 10px; } .perform-launch .tile svg:not(.sj-icon) { height: 16px; }
+  .perform-now { display: none; }
+  .perform-deck { gap: 10px; flex-direction: column; }
+  .perform-dock { gap: 7px; flex-wrap: nowrap; } .perform-dock .cap { display: none; } .perform-dock .octave, .perform-dock > .sj-pop { display: none; }
+  .perform-dock .sj-segment button { min-width: 38px; } .perform-repeat select.sj-input { display: none; } .perform-repeat .sj-btn { border-radius: var(--radius-sm); border-right: 1px solid var(--line); }
+  .perform-surprise { flex: 1; width: auto; max-width: none; min-height: 44px; padding: 6px 10px; gap: 6px; font-size: 15px; white-space: nowrap; } .perform-surprise i { display: none; }
+  .perform-macros { padding: 8px 6px 6px; } .perform-macros .sj-knob svg { width: 50px; height: 50px; }
+  .perform-fx .keys { display: flex; margin: 0 -12px; padding: 2px 12px 8px; overflow-x: auto; scrollbar-width: none; } .perform-fx .keys button { flex: 0 0 84px; min-height: 56px; gap: 4px; touch-action: pan-x; }
+  .perform-fx header { margin-bottom: 0; }
+}

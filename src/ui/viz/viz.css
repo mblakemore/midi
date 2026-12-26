@@ -1,0 +1,3 @@
+.viz { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.viz canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.viz-off { background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--accent) 16%, var(--bg)), var(--bg) 70%); }
