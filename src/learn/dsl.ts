@@ -146,7 +146,7 @@ export function chart(text: string, bar = TICKS_PER_BAR): ChordSpan[] {
   });
 }
 /** Close voicing around middle C, so neighbouring chords move smoothly. */
-const voicing = (c: ChordSpan) => [...new Set(chordNotes(c.root, c.quality).map((n) => 55 + pc(n - 55)))].sort((a, b) => a - b);
+export const voicing = (c: ChordSpan) => [...new Set(chordNotes(c.root, c.quality).map((n) => 55 + pc(n - 55)))].sort((a, b) => a - b);
 const bassNote = (root: number) => 36 + root;
 
 type Feel = 'hold' | 'stabs' | 'offbeat' | 'arp' | 'pulse';

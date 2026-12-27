@@ -6,7 +6,7 @@ A beat machine, sound toy and learning studio for the Donner Starrypad, running 
 - **Controller:** assign sounds, notes, chords, patterns, effects and commands to every pad, knob, fader and button
 - **Lights:** paint the real pads, or match them to a theme, and store it in the Starrypad
 - **Studio:** step sequencer, piano roll, song arranger, mixer and beat generators
-- **Learn:** 43 play-along lessons with scoring
+- **Learn:** 67 play-along lessons with scoring
 - **Arcade:** ten games, simulators and puzzles played on the pads, knobs and faders: fly a starship, race on the beat, crack a vault by ear, tour the world with real songs. On the controller, Play pauses and Record twice restarts. The design is in [docs/ARCADE.md](docs/ARCADE.md)
 - **Sounds:** 10 drum kits, 38 instruments, 106 one-shots, plus your own recordings
 - **Export:** WAV, MP3, stems, MIDI, video, project files and share links
